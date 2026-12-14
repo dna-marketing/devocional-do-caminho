@@ -139,6 +139,7 @@ h2{font:600 22px "Cormorant Garamond",Georgia,serif;margin:26px 0 10px;padding-t
 .gbtn .lock{display:none;margin-right:6px;font-size:13px}
 .gbtn[aria-disabled=true] .lock{display:inline}
 .gmsg{margin:6px 0 0;min-height:18px;font-size:13px;color:var(--mut);text-align:center}
+.ghint{margin:4px auto 0;max-width:420px;font-size:12.5px;line-height:1.45;color:var(--mut);text-align:center;text-wrap:balance}
 .rbtn{display:block;margin:10px auto 0;min-height:44px;padding:0 20px;border:1px solid color-mix(in srgb,currentColor 28%,transparent);border-radius:99px;background:none;color:var(--mut);font:600 14px "Nunito Sans",sans-serif;cursor:pointer}
 .rconf{margin:10px 0 0;padding:14px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:14px;font-size:14px;line-height:1.45;text-align:center}
 .rconf p{margin:0 0 10px}
@@ -203,7 +204,7 @@ details.ghist{margin:0;padding:0;background:none;border:0;backdrop-filter:none;-
 <div class="story">
 <p>Quando passamos por um deserto, ouvimos muito que o deserto é bom, que depois vem a bonança, que é preciso suportar o processo, fazer a reforma íntima, ser merecedor. Isso tem valor: o deserto lapida.</p>
 <p>Mas percebi um peso escondido aí: a culpa. Como se cada coisa ruim fosse falta de merecimento, como se Deus estivesse medindo o quanto eu aguento.</p>
-<p>Para mim, a conexão com Jesus é sem medo e sem culpa, porque tudo já foi consumado na cruz. O amor de Deus por nós não depende de merecimento: o passaporte já nos foi dado. O que nos resta é conseguir o carimbo. E o carimbo é aprender a vibrar certo todos os dias, criando uma conexão, independente de religião, com foco em Jesus e em Deus. E vibrar certo é aprender. Esse é o propósito de Deus com a gente: o deserto é uma das ferramentas para a nossa reforma íntima, para cada um descobrir como lidar com a própria dor.</p>
+<p>Para mim, a conexão com Jesus é sem medo e sem culpa, porque tudo já foi consumado na cruz. O amor de Deus por nós não depende de merecimento. O passaporte já nos foi dado. O que nos resta é conseguir o carimbo para a travessia. E o carimbo é aprender a vibrar certo todos os dias, criando uma conexão, independente de religião, com foco em Jesus e em Deus. E vibrar certo é aprender. Esse é o propósito de Deus com a gente: o deserto é uma das ferramentas para a nossa reforma íntima, para cada um descobrir como lidar com a própria dor.</p>
 <p>A ferramenta que me ajudou a não perder o foco dessa conexão foi o devocional. São quase dois anos nessa prática, passando por canais de pastores evangélicos, pelo Frei Gilson e pelo devocional espírita, onde mais me encontro. Sou filha de evangélicos, mas nunca me prendi a uma religião: o que me move é a espiritualidade.</p>
 <p>Este app também nasceu dentro de casa. Meu esposo tem TDAH e, por muito tempo, eu mandava o devocional para ele pelo WhatsApp na noite anterior. Quem tem TDAH não tem falta de fé nem de vontade: o desafio está em iniciar e manter uma rotina. Por isso, um empurrãozinho no começo faz toda a diferença, até o hábito virar engrenagem. E percebi que muita gente vive algo parecido. O método foi o que nos ajudou a atravessar o nosso deserto e deixou mais leve a nossa comunhão com Deus como casal.</p>
 <p>Quem vive com TDAH, ansiedade ou síndrome do pânico sabe como a mente dispara, e esse barulho muitas vezes bloqueia justamente o que mais precisamos: parar, silenciar e nos conectar com Deus. Uma rotina diária simples ajuda a abrir esse espaço. E você não está só: segundo a OMS, mais de 1 bilhão de pessoas no mundo vivem com algum transtorno de saúde mental, e a ansiedade e a depressão são os mais comuns.</p>
@@ -252,6 +253,7 @@ details.ghist{margin:0;padding:0;background:none;border:0;backdrop-filter:none;-
 <p id="dnav" class="dnav"></p>
 <button id="gerar" class="gbtn" type="button" aria-describedby="gmsg"><span class="lock" aria-hidden="true">🔒</span>Gerar gráfico</button>
 <p id="gmsg" class="gmsg" role="status"></p>
+<p class="ghint">Fez mais de um ciclo? Ao tocar em Recomeçar os 21 dias, o gráfico deste ciclo fica guardado em Seus ciclos anteriores, para você comparar sua evolução de um ciclo para o outro.</p>
 <button id="reset" class="rbtn" type="button" aria-expanded="false" aria-controls="rconf">Recomeçar os 21 dias</button>
 <div id="rconf" class="rconf" role="group" aria-labelledby="rctx" hidden><p id="rctx">Isso apaga as marcações dos 21 dias e começa um novo ciclo hoje. O gráfico deste ciclo fica guardado no histórico. Em Recomeçar sem guardar, nada vai para o histórico, e isso não dá para desfazer.</p><div class="rcb"><button id="rok" class="rok" type="button">Recomeçar</button><button id="rsg" type="button">Recomeçar sem guardar</button><button id="rno" type="button">Cancelar</button></div></div>
 </section>
@@ -441,7 +443,7 @@ $("chk").addEventListener("click",e=>{const b=e.target.closest("button[data-v]")
 $("dq").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;const j=+b.dataset.j,x=b.dataset.v;const v=g(cur);v.q=v.q.slice();v.q[j]=v.q[j]===x?null:x;S[cur]=v;save(cur);dq();chk();try{resumo()}catch(e){}});
 $("sent").addEventListener("click",e=>{const b=e.target.closest("button[data-w]");if(!b)return;const w=F[+b.dataset.w];const v=g(cur);v.f=um(v)===w?[]:[w];S[cur]=v;save(cur);sent();chk();try{resumo()}catch(e){}if(w==="Outra"&&um(v)==="Outra")$("outra").focus()});
 $("outra").addEventListener("input",()=>{const v=g(cur);v.o=$("outra").value.slice(0,40);S[cur]=v;$("sreq").hidden=!(done(cur)&&!temSent(cur));clearTimeout(tmr);const n=cur;tmr=setTimeout(()=>{save(n);try{resumo()}catch(e){}},800)});
-$("gerar").addEventListener("click",()=>{if(!liberado()){$("gerar").setAttribute("aria-disabled","true");$("gmsg").textContent="Você precisa concluir os 21 dias.";return}forcar=true;resumo();const s=$("res");s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})});
+$("gerar").addEventListener("click",()=>{if(!liberado()){$("gerar").setAttribute("aria-disabled","true");$("gmsg").textContent="O gráfico fica pronto quando você concluir os 21 dias.";return}forcar=true;resumo();const s=$("res");s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})});
 const fechaR=()=>{$("rconf").hidden=true;$("reset").setAttribute("aria-expanded","false")};
 $("reset").addEventListener("click",()=>{const ab=$("rconf").hidden;$("rconf").hidden=!ab;$("reset").setAttribute("aria-expanded",String(ab));if(ab)$("rno").focus()});
 $("rno").addEventListener("click",()=>{fechaR();$("reset").focus()});
