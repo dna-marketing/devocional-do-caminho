@@ -186,6 +186,20 @@ details{background:var(--card);border:1px solid var(--line);border-radius:20px;p
 summary{font:600 20px "Cormorant Garamond",Georgia,serif;cursor:pointer;min-height:30px}
 details.base{position:relative;display:block;max-width:440px;margin:10px auto 0;padding:0;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;text-align:left}
 details.base summary{width:max-content;margin:4px auto 0;padding:9px 24px;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none;border-radius:99px;cursor:pointer;color:#fff;text-shadow:0 1px 2px rgba(10,20,60,.45);font:700 15px/1.1 "Nunito Sans",sans-serif;letter-spacing:.03em;background:linear-gradient(115deg,#1d3484 0%,#3a58c0 48%,#c9962c 100%);box-shadow:0 0 0 1px rgba(242,212,136,.85),0 0 18px 3px rgba(110,140,255,.35),0 6px 16px rgba(20,40,120,.25)}
+.baseopen{display:flex;border:0;width:max-content;margin:14px auto 0;padding:9px 24px;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none;border-radius:99px;cursor:pointer;color:#fff;text-shadow:0 1px 2px rgba(10,20,60,.45);font:700 15px/1.1 "Nunito Sans",sans-serif;letter-spacing:.03em;background:linear-gradient(115deg,#1d3484 0%,#3a58c0 48%,#c9962c 100%);box-shadow:0 0 0 1px rgba(242,212,136,.85),0 0 18px 3px rgba(110,140,255,.35),0 6px 16px rgba(20,40,120,.25)}
+.baseopen::before{content:"+";font-weight:700}
+.baseopen:hover{filter:brightness(1.05)}
+.baseopen:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.basedlg{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 700' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='14%25' r='38%25'%3E%3Cstop offset='0' stop-color='%23ffd97a' stop-opacity='.42'/%3E%3Cstop offset='.45' stop-color='%23ffe7ad' stop-opacity='.16'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='f' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%23c9962c' stop-opacity='.07'/%3E%3Cstop offset='1' stop-color='%23c9962c' stop-opacity='.02'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='700' fill='url(%23g)'/%3E%3Cpath d='M40 700C130 580 60 470 150 360C210 285 175 190 196 105L204 105C215 190 260 285 230 360C175 470 330 580 360 700Z' fill='url(%23f)'/%3E%3Cg fill='none' stroke='%23b88a2a' stroke-linecap='round'%3E%3Cpath d='M40 700C130 580 60 470 150 360C210 285 175 190 196 105' stroke-opacity='.2' stroke-width='2'/%3E%3Cpath d='M360 700C330 580 175 470 230 360C260 285 215 190 204 105' stroke-opacity='.2' stroke-width='2'/%3E%3Cpath d='M200 690C230 580 118 470 190 360C235 285 195 190 200 112' stroke-opacity='.16' stroke-width='2.5' stroke-dasharray='12 16'/%3E%3C/g%3E%3Cg fill='%23d9a63a' fill-opacity='.35'%3E%3Ccircle cx='170' cy='70' r='1.6'/%3E%3Ccircle cx='236' cy='84' r='1.3'/%3E%3Ccircle cx='200' cy='48' r='1.8'/%3E%3Ccircle cx='150' cy='118' r='1.1'/%3E%3Ccircle cx='256' cy='128' r='1.2'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat;--ink:#2a2342;--mut:#5b5478;--gold:#8a6417;--line:rgba(122,104,190,.22);--card:#fff;--field:#fff;color-scheme:light;width:min(92vw,520px);max-width:92vw;max-height:86vh;max-height:86dvh;margin:auto;padding:0;border:0;border-radius:20px;color:var(--ink);box-shadow:0 20px 60px rgba(10,15,50,.35);overflow:hidden;text-align:left}
+.basedlg[open]{display:flex;flex-direction:column}
+.basedlg::backdrop{background:rgba(12,14,40,.55)}
+.bdhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 10px 8px 20px;border-bottom:1px solid var(--line);flex:none}
+.basedlg .bdhead h2{margin:0;padding:0;border:0;font:600 22px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.bdx{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:99px;background:rgba(42,35,66,.07);color:var(--ink);font:400 28px/1 "Nunito Sans",sans-serif;cursor:pointer}
+.bdx:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.bdbody{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 20px 18px}
+.bdbody .bmus{margin-top:10px}
+.bdbody .story{margin-top:14px}
 details.base summary::-webkit-details-marker{display:none}
 details.base summary::before{content:"+";font-weight:700}
 details.base[open] summary::before{content:"–"}
@@ -216,7 +230,9 @@ details.ghist{margin:0;padding:0;background:none;border:0;backdrop-filter:none;-
 <button id="go" class="go" type="button">Começar<small id="gotx">Dia 1</small></button>
 <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 de 21 dias concluídos</span></div>
 <div class="datas"><label for="ini">Início</label><input id="ini" type="date"><span aria-hidden="true">·</span><span class="fim">Fim previsto <b id="fim">–</b></span></div>
-<details class="base"><summary>A base do método</summary>
+<button id="baseopen" class="baseopen" type="button" aria-haspopup="dialog">A base do método</button>
+<dialog id="basedlg" class="basedlg" aria-labelledby="basett"><div class="bdhead"><h2 id="basett">A base do método</h2><button id="baseclose" class="bdx" type="button" aria-label="Fechar">×</button></div>
+<div class="bdbody">
 <button id="bmus" class="bmus" type="button" aria-pressed="false"><span class="ic" aria-hidden="true"><svg class="pl" viewBox="0 0 24 24"><path d="M9 7.2v9.6L16.6 12z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M8.2 7h2.6v10H8.2zM13.2 7h2.6v10h-2.6z"/></svg></span><span class="bl">Tocar a música</span><span class="bt">Carimbo da Travessia</span></button>
 <div class="story">
 <p>Quando passamos por um deserto, ouvimos muito que o deserto é bom, que depois vem a bonança, que é preciso suportar o processo, fazer a reforma íntima, ser merecedor. Isso tem valor: o deserto lapida.</p>
@@ -232,7 +248,8 @@ details.ghist{margin:0;padding:0;background:none;border:0;backdrop-filter:none;-
 <p class="fonte">Fonte: OMS, relatório de setembro de 2025, divulgado pela OPAS (<a href="https://www.paho.org/pt/noticias/2-9-2025-mais-um-bilhao-pessoas-vivem-com-condicoes-saude-mental-servicos-precisam" target="_blank" rel="noopener">link</a>).</p>
 <p class="assina">Edna Correia</p>
 </div>
-</details>
+</div>
+</dialog>
 </div></header>
 <main class="wrap">
 <nav id="days" class="days" aria-label="Dias"></nav>
@@ -522,8 +539,13 @@ const sPause=k=>{if(k){if(sp(k))SA[k].pause()}else sAll();sui();bgBack()};
 MB.addEventListener("click",e=>{e.stopPropagation();on=!on;show();save();if(on){if(sp()){sAll();held=false}play()}else{held=false;stop()}});
 let want=false;try{want=localStorage.getItem(MK)==="1"}catch(e){}
 if(want){on=true;show();const first=()=>{document.removeEventListener("pointerdown",first,true);if(on&&!sp()&&(!au||au.paused))play()};document.addEventListener("pointerdown",first,true)}
-const BD=document.querySelector("details.base"),BS=BD&&BD.querySelector("summary");
-if(BS)BS.addEventListener("click",()=>{if(!BD.open)sPlay(0.25,"b");else if(sp("b"))sPause("b")});
+const DL=document.getElementById("basedlg"),BO=document.getElementById("baseopen"),BX=document.getElementById("baseclose");let pushed=false;
+const dOpen=()=>{if(!DL||DL.open)return;if(DL.showModal)DL.showModal();else DL.setAttribute("open","");document.documentElement.style.overflow="hidden";try{history.pushState({bd:1},"");pushed=true}catch(e){pushed=false}const b=DL.querySelector(".bdbody");if(b)b.scrollTop=0;sPlay(0.25,"b")};
+const dClose=()=>{if(DL&&DL.open){if(DL.close)DL.close();else{DL.removeAttribute("open");onClose()}}};
+const onClose=()=>{document.documentElement.style.overflow="";if(sp("b"))sPause("b");if(pushed){pushed=false;try{history.back()}catch(e){}}if(BO)BO.focus()};
+if(BO)BO.addEventListener("click",dOpen);if(BX)BX.addEventListener("click",dClose);
+if(DL){DL.addEventListener("close",onClose);DL.addEventListener("click",e=>{if(e.target===DL)dClose()})}
+window.addEventListener("popstate",()=>{if(DL&&DL.open){pushed=false;dClose()}});
 const BB=document.getElementById("bmus");if(BB)BB.addEventListener("click",()=>{sp("b")?sPause("b"):sPlay(0.25,"b")});
 const MDB=document.getElementById("mdbtn");if(MDB)MDB.addEventListener("click",()=>{sp("m")?sPause("m"):sPlay(0.7,"m")});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){if(au)au.pause();if(sp()){sAll();held=false}}else if(on&&!sp())play()});
