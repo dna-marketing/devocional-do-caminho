@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>21 dias para mudar sua frequência e abrir caminho para milagres</title>
-<meta name="claude:search" content="Fundo astral com geometria sagrada e partículas de luz. App 21 dias para mudar sua frequência e abrir caminho para milagres: devocional de 21 dias de oração e gratidão, com capa luminosa e botão Começar. Toque em um dia para ler um texto de gratidão de um autor de referência, com a fonte, e marque um checklist curto do dia com espaço para uma anotação. Visual luminoso e espiritual, com céu em degradê, estrelas, halo de anjo e brilho dourado, dias em círculos de luz e barra de progresso. Cada dia tem um devocional da manhã, com fundo dourado de nascer do sol, e um da noite, em azul profundo com lua e estrelas, cada um com citação, prece em áudio do Consolador Flix e vídeo em português de até 1 hora, sobre orar e vibrar certo. Tem música de fundo suave ao piano, que se liga num botão discreto. Também chamado de diário de gratidão, desafio de 21 dias ou checklist espiritual.">
+<meta name="claude:search" content="Fundo astral com geometria sagrada e partículas de luz. App 21 dias para mudar sua frequência e abrir caminho para milagres: devocional de 21 dias de oração e gratidão, com capa luminosa e botão Começar. Toque em um dia para ler um texto de gratidão de um autor de referência, com a fonte, e marque um checklist curto do dia com espaço para uma anotação. Visual luminoso e espiritual, com céu em degradê, estrelas, halo de anjo e brilho dourado, dias em círculos de luz e barra de progresso. Cada dia tem um devocional da manhã, com fundo dourado de nascer do sol, e um da noite, em azul profundo com lua e estrelas, cada um com citação, prece em áudio do Consolador Flix e vídeo em português de até 1 hora, sobre orar e vibrar certo. Tem música de fundo suave ao piano, que se liga num botão discreto, e uma música de abertura que toca ao abrir a base do método e no card Música do dia. Também chamado de diário de gratidão, desafio de 21 dias ou checklist espiritual.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -149,6 +149,13 @@ h2{font:600 22px "Cormorant Garamond",Georgia,serif;margin:26px 0 10px;padding-t
 .mus[aria-pressed=true]{opacity:1;color:var(--gold);box-shadow:0 0 14px var(--glow)}
 .mus .off{display:none}.mus[aria-pressed=false] .off{display:block}
 .mus .off{stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.ic .pa{display:none}[aria-pressed=true]>.ic .pa{display:block}[aria-pressed=true]>.ic .pl{display:none}
+.bmus{display:flex;align-items:center;gap:2px;flex-wrap:wrap;margin:12px auto 4px;padding:6px 16px 6px 6px;min-height:44px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px "Nunito Sans",sans-serif;cursor:pointer;text-align:left}
+.bmus .bt{margin-left:8px;color:var(--mut);font-weight:600}
+.bmus:focus-visible,.mbtn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.mdia{margin:14px 0 4px}
+.mbtn{display:flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:700 16px "Nunito Sans",sans-serif;cursor:pointer;text-align:left}
+.mbtn .lt{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
 .rbtn{display:block;margin:10px auto 0;min-height:44px;padding:0 20px;border:1px solid color-mix(in srgb,currentColor 28%,transparent);border-radius:99px;background:none;color:var(--mut);font:600 14px "Nunito Sans",sans-serif;cursor:pointer}
 .rconf{margin:10px 0 0;padding:14px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:14px;font-size:14px;line-height:1.45;text-align:center}
 .rconf p{margin:0 0 10px}
@@ -210,6 +217,7 @@ details.ghist{margin:0;padding:0;background:none;border:0;backdrop-filter:none;-
 <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 de 21 dias concluídos</span></div>
 <div class="datas"><label for="ini">Início</label><input id="ini" type="date"><span aria-hidden="true">·</span><span class="fim">Fim previsto <b id="fim">–</b></span></div>
 <details class="base"><summary>A base do método</summary>
+<button id="bmus" class="bmus" type="button" aria-pressed="false"><span class="ic" aria-hidden="true"><svg class="pl" viewBox="0 0 24 24"><path d="M9 7.2v9.6L16.6 12z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M8.2 7h2.6v10H8.2zM13.2 7h2.6v10h-2.6z"/></svg></span><span class="bl">Tocar a música</span><span class="bt">Carimbo da Travessia</span></button>
 <div class="story">
 <p>Quando passamos por um deserto, ouvimos muito que o deserto é bom, que depois vem a bonança, que é preciso suportar o processo, fazer a reforma íntima, ser merecedor. Isso tem valor: o deserto lapida.</p>
 <p>Mas percebi um peso escondido aí: a culpa. Como se cada coisa ruim fosse falta de merecimento, como se Deus estivesse medindo o quanto eu aguento.</p>
@@ -228,6 +236,7 @@ details.ghist{margin:0;padding:0;background:none;border:0;backdrop-filter:none;-
 <nav id="days" class="days" aria-label="Dias"></nav>
 <section id="hoje" class="card" aria-live="polite" tabindex="-1">
 <div class="dhead"><span id="dnum">Dia 1</span><span id="dtema"></span></div>
+<div id="mdia" class="vid mdia" hidden><p class="vlab">Música do dia</p><button id="mdbtn" class="mbtn" type="button" aria-pressed="false"><span class="ic" aria-hidden="true"><svg class="pl" viewBox="0 0 24 24"><path d="M9 7.2v9.6L16.6 12z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M8.2 7h2.6v10H8.2zM13.2 7h2.6v10h-2.6z"/></svg></span><span class="lt">Carimbo da Travessia</span></button><p class="vmeta">Música de abertura do devocional</p></div>
 <div class="dev manha">
 <p class="tag">Manhã</p>
 <p class="devt">Devocional da manhã</p>
@@ -427,7 +436,7 @@ $("dtext").textContent=d.tx;
 $("dtext").className=d.k==="i"?"idea":"";
 $("dsrc").textContent=d.s;
 $("ntext").textContent=N[n][1];$("nsrc").textContent=N[n][2];
-$("mmed").innerHTML=med(P[n],VM[n]);$("nmed").innerHTML=med(PN[n],VN[n]);
+$("mdia").hidden=n!==1;$("mmed").innerHTML=med(P[n],VM[n]);$("nmed").innerHTML=med(PN[n],VN[n]);
 chk();sent();
 $("save").textContent="";
 $("prev").disabled=n===1;$("next").disabled=n===21;
@@ -495,17 +504,27 @@ grid();chk();sent();
 },()=>{});
 }catch(e){}
 })();
-{const MB=document.getElementById("mus"),MK="gratidao21_musica";let au=null,on=false,ft=null;
+{const MB=document.getElementById("mus"),MK="gratidao21_musica";let au=null,on=false,ft=null,held=false,sa=null;
 const vol=0.22;
 const fade=(to,ms,end)=>{clearInterval(ft);const st=au.volume,t0=Date.now();ft=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/ms);au.volume=Math.max(0,Math.min(1,st+(to-st)*k));if(k>=1){clearInterval(ft);end&&end()}},50)};
 const show=()=>{MB.setAttribute("aria-pressed",on?"true":"false");MB.setAttribute("aria-label",on?"Desligar música de fundo":"Ligar música de fundo")};
 const play=()=>{if(!au){au=new Audio("gymnopedie-1-satie.mp3");au.loop=true;au.preload="auto"}au.volume=0;const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{on=false;show()});fade(vol,1500)};
 const stop=()=>{if(au)fade(0,600,()=>au.pause())};
 const save=()=>{try{localStorage.setItem(MK,on?"1":"0")}catch(e){}};
-MB.addEventListener("click",e=>{e.stopPropagation();on=!on;show();save();on?play():stop()});
+const sp=()=>!!(sa&&!sa.paused);
+const sui=()=>{const p=sp();for(const id of ["bmus","mdbtn"]){const b=document.getElementById(id);if(!b)continue;b.setAttribute("aria-pressed",p?"true":"false");const l=b.querySelector(".bl");if(l)l.textContent=p?"Pausar a música":"Tocar a música";b.setAttribute("aria-label",(p?"Pausar":"Tocar")+" a música Carimbo da Travessia")}};
+const bgBack=()=>{if(held){held=false;if(on&&!document.hidden)play()}};
+const song=()=>{if(!sa){sa=new Audio("carimbo-da-travessia.mp3");sa.preload="auto";sa.addEventListener("play",sui);sa.addEventListener("pause",sui);sa.addEventListener("ended",()=>{sui();bgBack()})}return sa};
+const sPlay=v=>{const a=song();if(au&&!au.paused){held=true;clearInterval(ft);au.pause()}a.volume=v;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{sui();bgBack()});sui()};
+const sPause=()=>{if(sp())sa.pause();sui();bgBack()};
+MB.addEventListener("click",e=>{e.stopPropagation();on=!on;show();save();if(on){if(sp()){sa.pause();held=false}play()}else{held=false;stop()}});
 let want=false;try{want=localStorage.getItem(MK)==="1"}catch(e){}
-if(want){on=true;show();const first=()=>{document.removeEventListener("pointerdown",first,true);if(on&&(!au||au.paused))play()};document.addEventListener("pointerdown",first,true)}
-document.addEventListener("visibilitychange",()=>{if(!au)return;if(document.hidden){au.pause()}else if(on){play()}});
+if(want){on=true;show();const first=()=>{document.removeEventListener("pointerdown",first,true);if(on&&!sp()&&(!au||au.paused))play()};document.addEventListener("pointerdown",first,true)}
+const BD=document.querySelector("details.base"),BS=BD&&BD.querySelector("summary");
+if(BS)BS.addEventListener("click",()=>{if(!BD.open)sPlay(0.25);else sPause()});
+const BB=document.getElementById("bmus");if(BB)BB.addEventListener("click",()=>{sp()?sPause():sPlay(0.25)});
+const MDB=document.getElementById("mdbtn");if(MDB)MDB.addEventListener("click",()=>{sp()?sPause():sPlay(0.7)});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(au)au.pause();if(sp()){sa.pause();held=false}}else if(on&&!sp())play()});
 }
 }
 </script>
