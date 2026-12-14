@@ -228,7 +228,7 @@ details.ghist{margin:0;padding:0;background:none;border:0;backdrop-filter:none;-
 <p>As preces em áudio vêm de um site espírita, o Consolador Flix, e os vídeos trazem vozes de várias tradições. Se você vem de outra fé, receba como uma oração a mais, sem precisar mudar no que acredita.</p>
 <p>Este app é um devocional sem medo e sem culpa, para você se encontrar consigo e, por aí, com Deus, do seu jeito, sem precisar abandonar a sua fé. É uma ferramenta de 21 dias. Ele complementa, mas não substitui, o acompanhamento de um médico ou psicólogo.</p>
 <p class="fonte">Fonte: OMS, relatório de setembro de 2025, divulgado pela OPAS (<a href="https://www.paho.org/pt/noticias/2-9-2025-mais-um-bilhao-pessoas-vivem-com-condicoes-saude-mental-servicos-precisam" target="_blank" rel="noopener">link</a>).</p>
-<p class="assina">Edna</p>
+<p class="assina">Edna Correia</p>
 </div>
 </details>
 </div></header>
@@ -504,27 +504,27 @@ grid();chk();sent();
 },()=>{});
 }catch(e){}
 })();
-{const MB=document.getElementById("mus"),MK="gratidao21_musica";let au=null,on=false,ft=null,held=false,sa=null;
+{const MB=document.getElementById("mus"),MK="gratidao21_musica";let au=null,on=false,ft=null,held=false;const SR={b:"carimbo-da-travessia-instrumental.mp3",m:"carimbo-da-travessia.mp3"},SA={};
 const vol=0.22;
 const fade=(to,ms,end)=>{clearInterval(ft);const st=au.volume,t0=Date.now();ft=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/ms);au.volume=Math.max(0,Math.min(1,st+(to-st)*k));if(k>=1){clearInterval(ft);end&&end()}},50)};
 const show=()=>{MB.setAttribute("aria-pressed",on?"true":"false");MB.setAttribute("aria-label",on?"Desligar música de fundo":"Ligar música de fundo")};
 const play=()=>{if(!au){au=new Audio("gymnopedie-1-satie.mp3");au.loop=true;au.preload="auto"}au.volume=0;const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{on=false;show()});fade(vol,1500)};
 const stop=()=>{if(au)fade(0,600,()=>au.pause())};
 const save=()=>{try{localStorage.setItem(MK,on?"1":"0")}catch(e){}};
-const sp=()=>!!(sa&&!sa.paused);
-const sui=()=>{const p=sp();for(const id of ["bmus","mdbtn"]){const b=document.getElementById(id);if(!b)continue;b.setAttribute("aria-pressed",p?"true":"false");const l=b.querySelector(".bl");if(l)l.textContent=p?"Pausar a música":"Tocar a música";b.setAttribute("aria-label",(p?"Pausar":"Tocar")+" a música Carimbo da Travessia")}};
+const sp=k=>(k?[SA[k]]:[SA.b,SA.m]).some(a=>a&&!a.paused);const sAll=()=>{for(const k in SA)if(!SA[k].paused)SA[k].pause()};
+const sui=()=>{for(const [id,k] of [["bmus","b"],["mdbtn","m"]]){const p=sp(k);const b=document.getElementById(id);if(!b)continue;b.setAttribute("aria-pressed",p?"true":"false");const l=b.querySelector(".bl");if(l)l.textContent=p?"Pausar a música":"Tocar a música";b.setAttribute("aria-label",(p?"Pausar":"Tocar")+" a música Carimbo da Travessia")}};
 const bgBack=()=>{if(held){held=false;if(on&&!document.hidden)play()}};
-const song=()=>{if(!sa){sa=new Audio("carimbo-da-travessia.mp3");sa.preload="auto";sa.addEventListener("play",sui);sa.addEventListener("pause",sui);sa.addEventListener("ended",()=>{sui();bgBack()})}return sa};
-const sPlay=v=>{const a=song();if(au&&!au.paused){held=true;clearInterval(ft);au.pause()}a.volume=v;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{sui();bgBack()});sui()};
-const sPause=()=>{if(sp())sa.pause();sui();bgBack()};
-MB.addEventListener("click",e=>{e.stopPropagation();on=!on;show();save();if(on){if(sp()){sa.pause();held=false}play()}else{held=false;stop()}});
+const song=k=>{if(!SA[k]){const a=new Audio(SR[k]);a.preload="auto";a.addEventListener("play",sui);a.addEventListener("pause",sui);a.addEventListener("ended",()=>{sui();bgBack()});SA[k]=a}return SA[k]};
+const sPlay=(v,k)=>{const o=k==="b"?"m":"b";if(sp(o))SA[o].pause();const a=song(k);if(au&&!au.paused){held=true;clearInterval(ft);au.pause()}a.volume=v;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{sui();bgBack()});sui()};
+const sPause=k=>{if(k){if(sp(k))SA[k].pause()}else sAll();sui();bgBack()};
+MB.addEventListener("click",e=>{e.stopPropagation();on=!on;show();save();if(on){if(sp()){sAll();held=false}play()}else{held=false;stop()}});
 let want=false;try{want=localStorage.getItem(MK)==="1"}catch(e){}
 if(want){on=true;show();const first=()=>{document.removeEventListener("pointerdown",first,true);if(on&&!sp()&&(!au||au.paused))play()};document.addEventListener("pointerdown",first,true)}
 const BD=document.querySelector("details.base"),BS=BD&&BD.querySelector("summary");
-if(BS)BS.addEventListener("click",()=>{if(!BD.open)sPlay(0.25);else sPause()});
-const BB=document.getElementById("bmus");if(BB)BB.addEventListener("click",()=>{sp()?sPause():sPlay(0.25)});
-const MDB=document.getElementById("mdbtn");if(MDB)MDB.addEventListener("click",()=>{sp()?sPause():sPlay(0.7)});
-document.addEventListener("visibilitychange",()=>{if(document.hidden){if(au)au.pause();if(sp()){sa.pause();held=false}}else if(on&&!sp())play()});
+if(BS)BS.addEventListener("click",()=>{if(!BD.open)sPlay(0.25,"b");else if(sp("b"))sPause("b")});
+const BB=document.getElementById("bmus");if(BB)BB.addEventListener("click",()=>{sp("b")?sPause("b"):sPlay(0.25,"b")});
+const MDB=document.getElementById("mdbtn");if(MDB)MDB.addEventListener("click",()=>{sp("m")?sPause("m"):sPlay(0.7,"m")});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(au)au.pause();if(sp()){sAll();held=false}}else if(on&&!sp())play()});
 }
 }
 </script>
