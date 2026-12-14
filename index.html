@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>21 dias para mudar sua frequência e abrir caminho para milagres</title>
-<meta name="claude:search" content="Fundo astral com geometria sagrada e partículas de luz. App 21 dias para mudar sua frequência e abrir caminho para milagres: devocional de 21 dias de oração e gratidão, com capa luminosa e botão Começar. Toque em um dia para ler um texto de gratidão de um autor de referência, com a fonte, e marque um checklist curto do dia com espaço para uma anotação. Visual luminoso e espiritual, com céu em degradê, estrelas, halo de anjo e brilho dourado, dias em círculos de luz e barra de progresso. Cada dia tem um devocional da manhã, com fundo dourado de nascer do sol, e um da noite, em azul profundo com lua e estrelas, cada um com citação, prece em áudio do Consolador Flix e vídeo em português de até 1 hora, sobre orar e vibrar certo. Também chamado de diário de gratidão, desafio de 21 dias ou checklist espiritual.">
+<meta name="claude:search" content="Fundo astral com geometria sagrada e partículas de luz. App 21 dias para mudar sua frequência e abrir caminho para milagres: devocional de 21 dias de oração e gratidão, com capa luminosa e botão Começar. Toque em um dia para ler um texto de gratidão de um autor de referência, com a fonte, e marque um checklist curto do dia com espaço para uma anotação. Visual luminoso e espiritual, com céu em degradê, estrelas, halo de anjo e brilho dourado, dias em círculos de luz e barra de progresso. Cada dia tem um devocional da manhã, com fundo dourado de nascer do sol, e um da noite, em azul profundo com lua e estrelas, cada um com citação, prece em áudio do Consolador Flix e vídeo em português de até 1 hora, sobre orar e vibrar certo. Tem música de fundo suave ao piano, que se liga num botão discreto. Também chamado de diário de gratidão, desafio de 21 dias ou checklist espiritual.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -140,6 +140,15 @@ h2{font:600 22px "Cormorant Garamond",Georgia,serif;margin:26px 0 10px;padding-t
 .gbtn[aria-disabled=true] .lock{display:inline}
 .gmsg{margin:6px 0 0;min-height:18px;font-size:13px;color:var(--mut);text-align:center}
 .ghint{margin:4px auto 0;max-width:420px;font-size:12.5px;line-height:1.45;color:var(--mut);text-align:center;text-wrap:balance}
+.vid a{text-decoration:none}.vid a .lt{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.ic{display:inline-grid;place-items:center;width:26px;height:26px;margin-right:8px;border-radius:50%;background:linear-gradient(180deg,#fff1c2,#f3c55a);vertical-align:-6px;box-shadow:0 0 10px var(--glow)}
+.ic svg{width:15px;height:15px;fill:#3a2a06}.ic .w{fill:none;stroke:#3a2a06;stroke-width:1.8;stroke-linecap:round}
+.vid a:hover .ic,.vid a:focus-visible .ic{filter:brightness(1.08)}
+.mus{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:20;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--card,#fff) 70%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--mut);display:grid;place-items:center;cursor:pointer;opacity:.75;transition:opacity .3s,box-shadow .3s}
+.mus:hover,.mus:focus-visible{opacity:1}.mus svg{width:20px;height:20px;fill:currentColor}
+.mus[aria-pressed=true]{opacity:1;color:var(--gold);box-shadow:0 0 14px var(--glow)}
+.mus .off{display:none}.mus[aria-pressed=false] .off{display:block}
+.mus .off{stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .rbtn{display:block;margin:10px auto 0;min-height:44px;padding:0 20px;border:1px solid color-mix(in srgb,currentColor 28%,transparent);border-radius:99px;background:none;color:var(--mut);font:600 14px "Nunito Sans",sans-serif;cursor:pointer}
 .rconf{margin:10px 0 0;padding:14px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:14px;font-size:14px;line-height:1.45;text-align:center}
 .rconf p{margin:0 0 10px}
@@ -269,8 +278,9 @@ details.ghist{margin:0;padding:0;background:none;border:0;backdrop-filter:none;-
 <div id="hlist"></div>
 </details>
 </section>
-<p class="foot">Nenhum texto foi criado para este app: cada dia traz uma citação curta ou a ideia central de um autor, com a fonte. Traduções do inglês são livres. As preces em áudio são do site espírita Consolador Flix; o link da faixa pode abrir sem cadastro, e se pedir, a conta é gratuita. As citações da noite são da Bíblia, na Almeida Revista e Atualizada. Gregg Braden, Joe Dispenza e Paulo Aguiar X usam termos da física quântica como linguagem espiritual, não como ciência comprovada.</p>
+<p class="foot">Nenhum texto foi criado para este app: cada dia traz uma citação curta ou a ideia central de um autor, com a fonte. Traduções do inglês são livres. As preces em áudio são do site espírita Consolador Flix; o link da faixa pode abrir sem cadastro, e se pedir, a conta é gratuita. As citações da noite são da Bíblia, na Almeida Revista e Atualizada. Gregg Braden, Joe Dispenza e Paulo Aguiar X usam termos da física quântica como linguagem espiritual, não como ciência comprovada. Música de fundo: Gymnopédie nº 1, de Erik Satie, ao piano por Robin Alciatore, gravação em domínio público do Musopen (musopen.org).</p>
 </main>
+<button id="mus" class="mus" type="button" aria-pressed="false" aria-label="Ligar música de fundo" title="Música de fundo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5v11.2a3 3 0 1 1-2-2.8V7.3l-6 1.6v7.8a3 3 0 1 1-2-2.8V6.5z"/><path class="off" d="M3.5 3.5l17 17"/></svg></button>
 <script>
 {
 const D=[
@@ -405,8 +415,8 @@ $("nold").hidden=!v.n;$("nold").textContent=v.n?"Sua anotação deste dia: "+v.n
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 function med(q,vs){return med0(null,vs)+med0(q,null)}
 function med0(q,vs){let o="";const d=t=>` <span class="dur">(${esc(t)})</span>`;
-if(vs&&vs.length){const one=vs.length===1;o+=`<div class="vid"><p class="vlab">${one?"Vídeo":"Vídeos"} para se inspirar${one?d(vs[0][3]):""}</p>`+vs.map((v,i)=>`<div${i?' class="v2"':""}><a href="https://www.youtube.com/watch?v=${esc(v[0])}" target="_blank" rel="noopener">${esc(v[1])}</a>${one?"":d(v[3])}<p class="vmeta">${esc(v[2])} · YouTube</p></div>`).join("")+`</div>`}
-if(q)o+=`<div class="vid"><p class="vlab">Prece em áudio${d(q[2])}</p><a href="https://consoladorflix.com.br/track/${esc(q[0])}" target="_blank" rel="noopener">${esc(q[1])}</a><p class="vmeta">Consolador Flix · voz Luz do Consolador · o link pode abrir sem cadastro; se pedir, a conta é gratuita</p></div>`;
+if(vs&&vs.length){const one=vs.length===1;o+=`<div class="vid"><p class="vlab">${one?"Vídeo":"Vídeos"} para se inspirar${one?d(vs[0][3]):""}</p>`+vs.map((v,i)=>`<div${i?' class="v2"':""}><a href="https://www.youtube.com/watch?v=${esc(v[0])}" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.2v9.6L16.6 12z"/></svg></span><span class="lt">${esc(v[1])}</span></a>${one?"":d(v[3])}<p class="vmeta">${esc(v[2])} · YouTube</p></div>`).join("")+`</div>`}
+if(q)o+=`<div class="vid"><p class="vlab">Prece em áudio${d(q[2])}</p><a href="https://consoladorflix.com.br/track/${esc(q[0])}" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9.5h3l4-3.3v11.6l-4-3.3H5z"/><path class="w" d="M15.2 9.2a4 4 0 0 1 0 5.6M17.6 6.9a7.3 7.3 0 0 1 0 10.2"/></svg></span><span class="lt">${esc(q[1])}</span></a><p class="vmeta">Consolador Flix · voz Luz do Consolador · o link pode abrir sem cadastro; se pedir, a conta é gratuita</p></div>`;
 return o}
 function show(n){
 cur=n;const d=D[n-1];
@@ -485,6 +495,18 @@ grid();chk();sent();
 },()=>{});
 }catch(e){}
 })();
+{const MB=document.getElementById("mus"),MK="gratidao21_musica";let au=null,on=false,ft=null;
+const vol=0.22;
+const fade=(to,ms,end)=>{clearInterval(ft);const st=au.volume,t0=Date.now();ft=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/ms);au.volume=Math.max(0,Math.min(1,st+(to-st)*k));if(k>=1){clearInterval(ft);end&&end()}},50)};
+const show=()=>{MB.setAttribute("aria-pressed",on?"true":"false");MB.setAttribute("aria-label",on?"Desligar música de fundo":"Ligar música de fundo")};
+const play=()=>{if(!au){au=new Audio("gymnopedie-1-satie.mp3");au.loop=true;au.preload="auto"}au.volume=0;const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{on=false;show()});fade(vol,1500)};
+const stop=()=>{if(au)fade(0,600,()=>au.pause())};
+const save=()=>{try{localStorage.setItem(MK,on?"1":"0")}catch(e){}};
+MB.addEventListener("click",e=>{e.stopPropagation();on=!on;show();save();on?play():stop()});
+let want=false;try{want=localStorage.getItem(MK)==="1"}catch(e){}
+if(want){on=true;show();const first=()=>{document.removeEventListener("pointerdown",first,true);if(on&&(!au||au.paused))play()};document.addEventListener("pointerdown",first,true)}
+document.addEventListener("visibilitychange",()=>{if(!au)return;if(document.hidden){au.pause()}else if(on){play()}});
+}
 }
 </script>
 </body>
