@@ -181,6 +181,7 @@ details.base[open]{background:var(--card);border:1px solid var(--line);border-ra
 details.base summary:hover{filter:brightness(1.05)}
 details ul{padding-left:20px;margin:10px 0}
 details p{color:var(--mut);font-size:14px;margin:6px 0}
+details.ghist{margin:0;padding:0;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
 .foot{color:var(--mut);font-size:13px;margin:0 0 40px;text-align:center}
 @media(max-width:600px){header{padding-top:108px}header::after{top:40px}}
 @media(prefers-reduced-motion:reduce){.bar i,.day{transition:none}header::before,header::after,.rays,.go,body::before,.astral::before,.astral::after,.astral i,.noite .moon,.noite::after{animation:none}}
@@ -191,7 +192,7 @@ details p{color:var(--mut);font-size:14px;margin:6px 0}
 <header><div class="rays" aria-hidden="true"></div><div class="wrap">
 <p class="kick">Devocional de oração e gratidão</p>
 <h1><span class="big">21 dias</span><span class="rest">para mudar sua <em>frequência</em> e abrir caminho para <em>milagres</em></span></h1>
-<p class="sub">Um devocional pela manhã e outro à noite, com prece, vídeo e um checklist do dia.</p>
+<p class="sub">Um devocional pela manhã ou à noite: escolha o melhor horário que se encaixe na sua rotina. Com vídeo, prece e um checklist do dia.</p>
 <button id="go" class="go" type="button">Começar<small id="gotx">Dia 1</small></button>
 <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 de 21 dias concluídos</span></div>
 <div class="datas"><label for="ini">Início</label><input id="ini" type="date"><span aria-hidden="true">·</span><span class="fim">Fim previsto <b id="fim">–</b></span></div>
@@ -249,7 +250,7 @@ details p{color:var(--mut);font-size:14px;margin:6px 0}
 <button id="gerar" class="gbtn" type="button" aria-describedby="gmsg"><span class="lock" aria-hidden="true">🔒</span>Gerar gráfico</button>
 <p id="gmsg" class="gmsg" role="status"></p>
 <button id="reset" class="rbtn" type="button" aria-expanded="false" aria-controls="rconf">Recomeçar os 21 dias</button>
-<div id="rconf" class="rconf" role="group" aria-labelledby="rctx" hidden><p id="rctx">Isso apaga as marcações dos 21 dias e começa um novo ciclo hoje. O gráfico deste ciclo fica guardado no histórico.</p><div class="rcb"><button id="rok" class="rok" type="button">Recomeçar</button><button id="rno" type="button">Cancelar</button></div></div>
+<div id="rconf" class="rconf" role="group" aria-labelledby="rctx" hidden><p id="rctx">Isso apaga as marcações dos 21 dias e começa um novo ciclo hoje. O gráfico deste ciclo fica guardado no histórico. Em Recomeçar sem guardar, nada vai para o histórico, e isso não dá para desfazer.</p><div class="rcb"><button id="rok" class="rok" type="button">Recomeçar</button><button id="rsg" type="button">Recomeçar sem guardar</button><button id="rno" type="button">Cancelar</button></div></div>
 </section>
 <section id="res" class="card res" hidden>
 <h2 id="rtit">Seus 21 dias em resumo</h2>
@@ -259,15 +260,16 @@ details p{color:var(--mut);font-size:14px;margin:6px 0}
 <div id="rwords"></div>
 </section>
 <section id="hist" class="card res" hidden>
-<h2>Seus ciclos anteriores</h2>
+<details class="ghist"><summary>Gráficos dos ciclos anteriores</summary>
 <div id="hlist"></div>
+</details>
 </section>
 <p class="foot">Nenhum texto foi criado para este app: cada dia traz uma citação curta ou a ideia central de um autor, com a fonte. Traduções do inglês são livres. As preces em áudio são do site espírita Consolador Flix; o link da faixa pode abrir sem cadastro, e se pedir, a conta é gratuita. As citações da noite são da Bíblia, na Almeida Revista e Atualizada. Gregg Braden, Joe Dispenza e Paulo Aguiar X usam termos da física quântica como linguagem espiritual, não como ciência comprovada.</p>
 </main>
 <script>
 {
 const D=[
-{t:"Agradecer como se já tivesse acontecido",k:"i",tx:"Orar agradecendo como se o pedido já tivesse acontecido, tomar ação e cuidar da própria frequência ao longo do dia, sem murmurar.\n\n“A realidade responde ao Observador.”",s:"Paulo Aguiar X. A ideia vem das suas anotações do vídeo do curso Frequência dos Milagres; a frase entre aspas está na bio do Instagram dele (@pauloaguiarx)."},
+{t:"Agradecer como se já tivesse acontecido",k:"i",tx:"Orar agradecendo como se o pedido já tivesse acontecido, tomar ação e cuidar da própria frequência ao longo do dia, sem murmurar.\n\n“A realidade responde ao Observador.”",s:"@pauloaguiarx"},
 {t:"Crer que já recebeu",k:"q",tx:"Por isso, vos digo que tudo quanto em oração pedirdes, crede que recebestes, e será assim convosco.",s:"Bíblia, Marcos 11:24 (Almeida Revista e Atualizada)"},
 {t:"O sentimento é a oração",k:"q",tx:"Ela nos convida a sentir gratidão e apreço, como se nossas orações já tivessem sido atendidas.\n\nO sentimento é a oração!",s:"Gregg Braden, Secrets of the Lost Mode of Prayer (tradução livre)"},
 {t:"Antes de clamar, já ouvido",k:"q",tx:"Antes mesmo que clamem, eu responderei; estando eles ainda falando, eu os ouvirei.",s:"Bíblia, Isaías 65:24 (Nova Almeida Atualizada)"},
@@ -362,12 +364,12 @@ const br=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");return m?m[3]+"/"+m
 function hist(){const o=H.slice().sort((a,b)=>a.id-b.id);$("hist").hidden=!o.length;
 $("hlist").innerHTML=o.map((x,i)=>`<details class="ciclo"><summary>Ciclo ${i+1} · ${br(x.ini)} a ${br(x.fim)}</summary><p class="rsub">Checklist</p>${chkHtml(x.s)}${LEG}<p class="rsub">Como você se sentiu</p>${palHtml(x.s)}</details>`).reverse().join("")}
 async function putH(x){if(!db||!uid)return;try{await db.doc("data/users/"+uid+"/h"+x.id).set({h:1,id:x.id,ini:x.ini,fim:x.fim,s:JSON.stringify(x.s)})}catch(e){}}
-function recomecar(){
+function recomecar(guardar=true){
 const hoje=new Date();hoje.setHours(0,0,0,0);const hj=iso(hoje);
 let ini=null;try{ini=localStorage.getItem(IK)}catch(e){}
 if(!/^\d{4}-\d{2}-\d{2}$/.test(ini||""))ini=hj;
 const temAlgo=[...Array(21)].some((_,i)=>{const v=g(i+1);return v.r.some(x=>x)||v.f.length||v.q.some(x=>x)||v.o||v.n});
-if(temAlgo){const f=fimData();const fim=f&&f<hoje?iso(f):hj;
+if(guardar&&temAlgo){const f=fimData();const fim=f&&f<hoje?iso(f):hj;
 const x={id:Date.now(),ini,fim,s:stats(g)};H.push(x);keepH();putH(x)}
 const t=Date.now()+1;
 for(let n=1;n<=21;n++)S[n]={r:[null,null,null,null],f:[],q:[null,null],o:"",n:"",t};
@@ -396,9 +398,10 @@ const o=um(v)==="Outra";$("outra").hidden=!o;if(document.activeElement!==$("outr
 $("sreq").hidden=!(done(cur)&&!temSent(cur));
 $("nold").hidden=!v.n;$("nold").textContent=v.n?"Sua anotação deste dia: "+v.n:""}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
-function med(q,vs){let o="";const d=t=>` <span class="dur">(${esc(t)})</span>`;
-if(q)o+=`<div class="vid"><p class="vlab">Prece em áudio${d(q[2])}</p><a href="https://consoladorflix.com.br/track/${esc(q[0])}" target="_blank" rel="noopener">${esc(q[1])}</a><p class="vmeta">Consolador Flix · voz Luz do Consolador · o link pode abrir sem cadastro; se pedir, a conta é gratuita</p></div>`;
+function med(q,vs){return med0(null,vs)+med0(q,null)}
+function med0(q,vs){let o="";const d=t=>` <span class="dur">(${esc(t)})</span>`;
 if(vs&&vs.length){const one=vs.length===1;o+=`<div class="vid"><p class="vlab">${one?"Vídeo":"Vídeos"} para se inspirar${one?d(vs[0][3]):""}</p>`+vs.map((v,i)=>`<div${i?' class="v2"':""}><a href="https://www.youtube.com/watch?v=${esc(v[0])}" target="_blank" rel="noopener">${esc(v[1])}</a>${one?"":d(v[3])}<p class="vmeta">${esc(v[2])} · YouTube</p></div>`).join("")+`</div>`}
+if(q)o+=`<div class="vid"><p class="vlab">Prece em áudio${d(q[2])}</p><a href="https://consoladorflix.com.br/track/${esc(q[0])}" target="_blank" rel="noopener">${esc(q[1])}</a><p class="vmeta">Consolador Flix · voz Luz do Consolador · o link pode abrir sem cadastro; se pedir, a conta é gratuita</p></div>`;
 return o}
 function show(n){
 cur=n;const d=D[n-1];
@@ -440,6 +443,7 @@ const fechaR=()=>{$("rconf").hidden=true;$("reset").setAttribute("aria-expanded"
 $("reset").addEventListener("click",()=>{const ab=$("rconf").hidden;$("rconf").hidden=!ab;$("reset").setAttribute("aria-expanded",String(ab));if(ab)$("rno").focus()});
 $("rno").addEventListener("click",()=>{fechaR();$("reset").focus()});
 $("rok").addEventListener("click",()=>{fechaR();recomecar();$("reset").focus()});
+$("rsg").addEventListener("click",()=>{fechaR();recomecar(false);$("reset").focus()});
 $("prev").addEventListener("click",()=>{if(cur>1)show(cur-1)});
 $("next").addEventListener("click",()=>{if(cur<21)show(cur+1)});
 addEventListener("hashchange",()=>{const m=/^#dia-(\d+)$/.exec(location.hash);if(m&&+m[1]>=1&&+m[1]<=21&&+m[1]!==cur)show(+m[1])});
