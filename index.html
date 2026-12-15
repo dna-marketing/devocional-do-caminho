@@ -73,6 +73,24 @@ h1 em{font-style:normal;color:var(--gold)}
 .dlab{font-size:13px;color:var(--mut);margin:0 0 6px}
 .dev{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;padding:18px 16px 16px;margin:16px 0;color:var(--ink)}
 .dev>*{position:relative;z-index:1}
+.dpick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.dbox{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:132px;padding:16px 14px 14px;border:1px solid var(--line);border-radius:22px;color:var(--ink);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease}
+.dbox>*{position:relative;z-index:1}
+.dbox .moon{position:absolute;z-index:0;right:12px;top:12px;width:34px;height:34px}
+.dbox:active{transform:scale(.98)}
+.dbox:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.dbt{display:block;margin:2px 0 2px;font:600 21px/1.15 "Cormorant Garamond",Georgia,serif}
+.dbs{font-size:12px;color:var(--mut);font-weight:600}
+@media (max-width:330px){.dpick{grid-template-columns:1fr}}
+.ddlg{width:min(94vw,560px);max-width:94vw;max-height:88vh;max-height:88dvh;margin:auto;padding:0;border:0;border-radius:22px;background:transparent;color:inherit;overflow:hidden;box-shadow:0 20px 60px rgba(5,10,40,.45)}
+.ddlg[open]{display:flex;flex-direction:column}
+.ddlg::backdrop{background:rgba(12,14,40,.6)}
+.ddbody{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:22px}
+.ddlg .dev{margin:0;border-radius:22px;min-height:100%;padding-top:20px}
+.ddlg .devt{padding-right:56px}
+.ddlg .noite .moon{right:66px}
+.ddx{position:absolute;right:10px;top:10px;z-index:5;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:99px;background:rgba(255,255,255,.7);color:#2a2342;font:400 28px/1 "Nunito Sans",sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.ddx:focus-visible{outline:2px solid #c9962c;outline-offset:2px}
 .tag{display:inline-flex;align-items:center;gap:8px;margin:0 0 8px;padding:5px 12px 5px 8px;border-radius:99px;font:700 12px/1 "Nunito Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .devt{margin:0 0 4px;font:600 24px/1.2 "Cormorant Garamond",Georgia,serif}
 .dsub{margin:0 0 10px;color:var(--mut);font-size:14px}
@@ -263,6 +281,8 @@ details.ghist{margin:0;padding:0;background:none;border:0;backdrop-filter:none;-
 <section id="hoje" class="card" aria-live="polite" tabindex="-1">
 <div class="dhead"><span id="dnum">Dia 1</span><span id="dtema"></span></div>
 <div id="mdia" class="vid mdia" hidden><p class="vlab">Música do dia</p><button id="mdbtn" class="mbtn" type="button" aria-pressed="false"><span class="ic" aria-hidden="true"><svg class="pl" viewBox="0 0 24 24"><path d="M9 7.2v9.6L16.6 12z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M8.2 7h2.6v10H8.2zM13.2 7h2.6v10h-2.6z"/></svg></span><span class="lt">Carimbo da Travessia</span></button><p class="vmeta">Música de abertura do devocional</p></div>
+<div class="dpick"><button id="pickm" class="dbox manha" type="button" aria-haspopup="dialog"><span class="tag">Manhã</span><span class="dbt">Devocional da manhã</span><span class="dbs">Toque para abrir</span></button><button id="pickn" class="dbox noite" type="button" aria-haspopup="dialog"><span class="moon" aria-hidden="true"></span><span class="tag">Noite</span><span class="dbt">Devocional da noite</span><span class="dbs">Toque para abrir</span></button></div>
+<dialog id="dlgm" class="ddlg" aria-label="Devocional da manhã"><button class="ddx" type="button" aria-label="Fechar">×</button><div class="ddbody">
 <div class="dev manha">
 <p class="tag">Manhã</p>
 <p class="devt">Devocional da manhã</p>
@@ -271,6 +291,8 @@ details.ghist{margin:0;padding:0;background:none;border:0;backdrop-filter:none;-
 <p id="dsrc" class="src"></p>
 <div id="mmed"></div>
 </div>
+</div></dialog>
+<dialog id="dlgn" class="ddlg" aria-label="Devocional da noite"><button class="ddx" type="button" aria-label="Fechar">×</button><div class="ddbody">
 <div class="dev noite">
 <span class="moon" aria-hidden="true"></span>
 <p class="tag">Noite</p>
@@ -281,6 +303,7 @@ details.ghist{margin:0;padding:0;background:none;border:0;backdrop-filter:none;-
 <p id="nsrc" class="src"></p>
 <div id="nmed"></div>
 </div>
+</div></dialog>
 <h2>Checklist do dia <span class="req" aria-hidden="true">*</span></h2>
 <p class="chint">O dia conta como feito com Sim na oração/pedido ou no áudio/vídeo.</p>
 <ul id="chk" class="chk"></ul>
@@ -558,6 +581,14 @@ const MDB=document.getElementById("mdbtn");if(MDB)MDB.addEventListener("click",(
 document.addEventListener("visibilitychange",()=>{if(document.hidden){if(au)au.pause();if(sp()){sAll();held=false}}else if(on&&!sp())play()});
 }
 }
+</script>
+<script>
+{const g=i=>document.getElementById(i),DM={m:g("dlgm"),n:g("dlgn")},PB={m:g("pickm"),n:g("pickn")};let dp=false;
+const on=(d,k)=>{document.documentElement.style.overflow="";if(dp){dp=false;try{history.back()}catch(e){}}if(PB[k])PB[k].focus()};
+const op=k=>{const d=DM[k];if(!d||d.open)return;if(d.showModal)d.showModal();else d.setAttribute("open","");document.documentElement.style.overflow="hidden";try{history.pushState({dd:1},"");dp=true}catch(e){dp=false}const b=d.querySelector(".ddbody");if(b)b.scrollTop=0};
+const cl=(d,k)=>{if(d&&d.open){if(d.close)d.close();else{d.removeAttribute("open");on(d,k)}}};
+for(const k of ["m","n"]){const d=DM[k];if(!d)continue;d.addEventListener("close",()=>on(d,k));d.addEventListener("click",e=>{if(e.target===d)cl(d,k)});const x=d.querySelector(".ddx");if(x)x.addEventListener("click",()=>cl(d,k));if(PB[k])PB[k].addEventListener("click",()=>op(k))}
+window.addEventListener("popstate",()=>{for(const k of ["m","n"])if(DM[k]&&DM[k].open){dp=false;cl(DM[k],k)}});}
 </script>
 </body>
 </html>
