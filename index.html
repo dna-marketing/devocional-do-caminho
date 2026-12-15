@@ -577,18 +577,19 @@ grid();chk();sent();
 }catch(e){}
 })();
 {const MB=document.getElementById("mus"),MK="gratidao21_musica";let au=null,on=false,ft=null,held=false;const SR={b:"carimbo-da-travessia-instrumental.mp3",m:"carimbo-da-travessia.mp3"},SA={};
+const BL={},AL=[],FS=["carimbo-da-travessia-instrumental.mp3","carimbo-da-travessia.mp3","gymnopedie-1-satie.mp3"];const tryP=a=>{const p=a.play();if(p&&p.catch)p.catch(()=>{});return p};const swap=a=>{const u=BL[a._f];if(u&&a.src!==u){a.src=u;if(a._w)tryP(a)}};const mk=f=>{const a=new Audio(BL[f]||f);a._f=f;a.addEventListener("error",()=>swap(a));AL.push(a);return a};for(const f of FS){try{if(typeof fetch!=="function")break;fetch(f).then(r=>r.ok?r.blob():null).then(b=>{if(!b)return;BL[f]=URL.createObjectURL(b);for(const a of AL)if(a._f===f&&(a.error||a.networkState===3))swap(a)}).catch(()=>{})}catch(e){}}
 const vol=0.22;
 const fade=(to,ms,end)=>{clearInterval(ft);const st=au.volume,t0=Date.now();ft=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/ms);au.volume=Math.max(0,Math.min(1,st+(to-st)*k));if(k>=1){clearInterval(ft);end&&end()}},50)};
 const show=()=>{MB.setAttribute("aria-pressed",on?"true":"false");MB.setAttribute("aria-label",on?"Desligar música de fundo":"Ligar música de fundo")};
-const play=()=>{if(!au){au=new Audio("gymnopedie-1-satie.mp3");au.loop=true;au.preload="auto"}au.volume=0;const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{on=false;show()});fade(vol,1500)};
-const stop=()=>{if(au)fade(0,600,()=>au.pause())};
+const play=()=>{if(!au){au=mk("gymnopedie-1-satie.mp3");au.loop=true;au.preload="auto"}au._w=true;au.volume=0;const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{on=false;show()});fade(vol,1500)};
+const stop=()=>{if(au){au._w=false;fade(0,600,()=>au.pause())}};
 const save=()=>{try{localStorage.setItem(MK,on?"1":"0")}catch(e){}};
 const sp=k=>(k?[SA[k]]:[SA.b,SA.m]).some(a=>a&&!a.paused);const sAll=()=>{for(const k in SA)if(!SA[k].paused)SA[k].pause()};
 const sui=()=>{for(const [id,k] of [["bmus","b"],["mdbtn","m"]]){const p=sp(k);const b=document.getElementById(id);if(!b)continue;b.setAttribute("aria-pressed",p?"true":"false");const l=b.querySelector(".bl");if(l)l.textContent=p?"Pausar a música":"Tocar a música";b.setAttribute("aria-label",(p?"Pausar":"Tocar")+" a música Carimbo da Travessia")}};
 const bgBack=()=>{if(held){held=false;if(on&&!document.hidden)play()}};
-const song=k=>{if(!SA[k]){const a=new Audio(SR[k]);a.preload="auto";a.addEventListener("play",sui);a.addEventListener("pause",sui);a.addEventListener("ended",()=>{sui();bgBack()});SA[k]=a}return SA[k]};
-const sPlay=(v,k)=>{const o=k==="b"?"m":"b";if(sp(o))SA[o].pause();const a=song(k);if(au&&!au.paused){held=true;clearInterval(ft);au.pause()}a.volume=v;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{sui();bgBack()});sui()};
-const sPause=k=>{if(k){if(sp(k))SA[k].pause()}else sAll();sui();bgBack()};
+const song=k=>{if(!SA[k]){const a=mk(SR[k]);a.preload="auto";a.addEventListener("play",sui);a.addEventListener("pause",sui);a.addEventListener("ended",()=>{sui();bgBack()});SA[k]=a}return SA[k]};
+const sPlay=(v,k)=>{const o=k==="b"?"m":"b";if(sp(o))SA[o].pause();const a=song(k);if(au&&!au.paused){held=true;clearInterval(ft);au.pause()}a.volume=v;a._w=true;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{sui();bgBack()});sui()};
+const sPause=k=>{for(const x in SA)if(!k||x===k)SA[x]._w=false;if(k){if(sp(k))SA[k].pause()}else sAll();sui();bgBack()};
 MB.addEventListener("click",e=>{e.stopPropagation();on=!on;show();save();if(on){if(sp()){sAll();held=false}play()}else{held=false;stop()}});
 let want=false;try{want=localStorage.getItem(MK)==="1"}catch(e){}
 if(want){on=true;show();const first=()=>{document.removeEventListener("pointerdown",first,true);if(on&&!sp()&&(!au||au.paused))play()};document.addEventListener("pointerdown",first,true)}
@@ -599,7 +600,6 @@ const onClose=()=>{document.documentElement.style.overflow="";if(sp("b"))sPause(
 if(BO)BO.addEventListener("click",dOpen);if(BX)BX.addEventListener("click",dClose);
 if(DL){DL.addEventListener("close",onClose);DL.addEventListener("click",e=>{if(e.target===DL)dClose()})}
 window.addEventListener("popstate",()=>{if(DL&&DL.open){pushed=false;dClose()}});
-try{song("b")}catch(e){}
 const BB=document.getElementById("bmus");if(BB)BB.addEventListener("click",e=>{e.stopPropagation();if(sp("b")){bStop=true;sPause("b")}else{bStop=false;sPlay(0.25,"b")}});
 const MDB=document.getElementById("mdbtn");if(MDB)MDB.addEventListener("click",()=>{sp("m")?sPause("m"):sPlay(0.7,"m")});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){if(au)au.pause();if(sp()){sAll();held=false}}else if(on&&!sp())play()});
