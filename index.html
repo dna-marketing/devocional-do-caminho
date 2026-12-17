@@ -214,6 +214,7 @@ details.vp summary{font:600 13px "Nunito Sans",sans-serif;color:var(--gold);min-
 details.vp .wlist{margin-top:8px}
 .rmsg{margin-top:20px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,#3a58c0 18%,transparent),color-mix(in srgb,#f3c55a 22%,transparent));font:500 18px/1.5 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
 .rnone{font-size:13px;color:var(--mut);margin:0}
+.rwk{display:flex;align-items:center;gap:8px;margin:5px 0}.rwk em{font-style:normal;font-size:12px;color:var(--mut);width:20px}.rwk b{font-size:12px;font-weight:700;width:14px;text-align:right;color:var(--mut)}.rwk .rbar{flex:1;height:10px}.rw1{background:#9aa9dc}.rw2{background:linear-gradient(90deg,#1d3484,#3a58c0)}.rw3{background:linear-gradient(90deg,#f3c55a,#e2a93a)}
 textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:14px;padding:10px 12px;resize:vertical}
 textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .save{font-size:13px;color:var(--mut);min-height:20px;margin:6px 0 0}
@@ -454,7 +455,7 @@ function stats(gf){const gi=w=>G.findIndex(x=>x[1].includes(w));
 const conta=dias=>{const c=[0,0,0,0],o=new Map(),ex=new Map();for(const i of dias)for(const w of pal(gf(i))){ex.set(w,(ex.get(w)||0)+1);const k=gi(w);if(k>=0)c[k]++;else o.set(w,(o.get(w)||0)+1)}return{c,o:[...o],ex:[...ex]}};
 const todos=[...Array(21)].map((_,i)=>i+1);
 const ck=C.map((t,j)=>{let s=0,n=0;for(const i of todos){const x=gf(i).r[j];if(x==="s")s++;else if(x==="n")n++}return[s,n]});
-const T=conta(todos);
+const T=conta(todos);const wk=[0,1,2].map(w=>conta(todos.slice(w*7,w*7+7)).c);
 let sup=0;const ruins=[];for(const i of todos){const v=gf(i);if(v.q[0]==="s")sup++;if(v.q[1]==="s")ruins.push(i)}
 const RU=conta(ruins);const ruimPal=ruins.filter(i=>pal(gf(i)).length).length;
 const tot=T.c.reduce((a,b)=>a+b,0);
@@ -462,15 +463,16 @@ let msg="";
 if(tot){const ord=[0,1,2,3].sort((a,b)=>T.c[b]-T.c[a]||a-b);const a=ord[0],b=ord[1];
 msg=(T.c[b]===0||T.c[a]>=2*T.c[b])?M1[a]:M2[Math.min(a,b)+"-"+Math.max(a,b)];
 if(ruimPal)msg+=` Em ${ruimPal} ${ruimPal===1?"dia ruim":"dias ruins"}, você ainda encontrou algo bom para sentir. Isso é superação de verdade.`}
-return{ck,c:T.c,o:T.o,ex:T.ex,sup,ruins:ruins.length,rc:RU.c,ro:RU.o,rex:RU.ex,msg}}
+return{ck,c:T.c,wk,o:T.o,ex:T.ex,sup,ruins:ruins.length,rc:RU.c,ro:RU.o,rex:RU.ex,msg}}
 function chkHtml(st){return C.map((t,j)=>{const[s,n]=st.ck[j];
 return `<div class="rrow"><div class="rlab">${t}<span>${s} sim · ${n} não</span></div><div class="rbar" role="img" aria-label="${t}: ${s} sim, ${n} não, ${21-s-n} sem resposta"><i class="s" style="width:${s/21*100}%"></i><i class="n" style="width:${n/21*100}%"></i></div></div>`}).join("")}
 function palHtml(st){
 const wl=m=>{const ws=[...m].sort((a,b)=>b[1]-a[1]);return ws.length?`<div class="wlist">${ws.map(([w,c])=>`<span>${esc(w)}<b>${c}</b></span>`).join("")}</div>`:""};
 const barras=(c,cls)=>{const mx=Math.max(1,...c);return G.map((x,k)=>`<div class="rrow"><div class="rlab">${x[0]}<span>${c[k]}</span></div><div class="rbar" role="img" aria-label="${x[0]}: ${c[k]}"><i class="${cls}" style="width:${c[k]/mx*100}%"></i></div></div>`).join("")};
+const semanas=(wk,c)=>`<div class="rleg">${["Semana 1 (dias 1 a 7)","Semana 2 (dias 8 a 14)","Semana 3 (dias 15 a 21)"].map((t,w)=>`<span><b class="rw${w+1}"></b>${t}</span>`).join("")}</div>`+G.map((x,k)=>`<div class="rrow"><div class="rlab">${x[0]}<span>${c[k]} no total</span></div>${wk.map((a,w)=>`<div class="rwk"><em>S${w+1}</em><div class="rbar" role="img" aria-label="${x[0]}, semana ${w+1}: ${a[k]} ${a[k]===1?"dia":"dias"}"><i class="rw${w+1}" style="width:${a[k]/7*100}%"></i></div><b>${a[k]}</b></div>`).join("")}</div>`).join("");
 const outras=o=>o.length?`<p class="routra">Suas palavras: ${[...o].sort((a,b)=>b[1]-a[1]).map(([w,c])=>esc(w)+(c>1?` (${c})`:"")).join(", ")}</p>`:"";
 const tot=st.c.reduce((a,b)=>a+b,0);
-return (tot||st.o.length?barras(st.c,"s")+outras(st.o)+`<details class="vp"><summary>Ver palavras</summary>${wl(st.ex)}</details>`:`<p class="rnone">Nenhuma palavra marcada ainda.</p>`)+
+return (tot||st.o.length?(Array.isArray(st.wk)&&st.wk.length===3?semanas(st.wk,st.c):barras(st.c,"s"))+outras(st.o)+`<details class="vp"><summary>Ver palavras</summary>${wl(st.ex)}</details>`:`<p class="rnone">Nenhuma palavra marcada ainda.</p>`)+
 `<p class="rsub">Seus dias</p><div class="rnum"><span><b>${st.sup}</b>${st.sup===1?"dia":"dias"} de superação</span><span><b>${st.ruins}</b>${st.ruins===1?"dia ruim":"dias ruins"}</span></div>`+
 (st.ruins?`<p class="rsub">Nos dias ruins, você ainda sentiu</p>`+(st.rex.length?barras(st.rc,"n")+outras(st.ro):`<p class="rnone">Nenhuma palavra marcada nos dias ruins.</p>`):"")+
 (st.msg?`<div class="rmsg">${esc(st.msg)}</div>`:"")}
